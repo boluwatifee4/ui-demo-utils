@@ -1,16 +1,16 @@
 {
-  "extends": "../tsconfig.json",
+  "extends": "../tsconfig.storybook.json",
   "compilerOptions": {
-    "emitDecoratorMetadata": true
+    "types": [
+      "node"
+    ]
   },
-  "exclude": ["../**/*.spec.ts"],
   "include": [
-    "../src/**/*.stories.ts",
-    "../src/**/*.stories.js",
-    "../src/**/*.stories.jsx",
-    "../src/**/*.stories.tsx",
-    "../src/**/*.stories.mdx",
-    "*.js",
-    "*.ts"
+    "../src/**/*.ts",
+    "./**/*.ts"
+  ],
+  "exclude": [
+    "../src/**/*.spec.ts",
+    "../src/**/*.test.ts"
   ]
 }

@@ -1,0 +1,43 @@
+npm ERR! code ERESOLVE
+npm ERR! ERESOLVE could not resolve
+npm ERR! 
+npm ERR! While resolving: @angular-devkit/build-angular@20.1.6
+npm ERR! Found: jest@30.0.5
+npm ERR! node_modules/jest
+npm ERR!   peer jest@"^30.0.0" from jest-preset-angular@15.0.0
+npm ERR!   node_modules/jest-preset-angular
+npm ERR!     dev jest-preset-angular@"~15.0.0" from the root project
+npm ERR!   peer jest@"^29.0.0 || ^30.0.0" from ts-jest@29.4.1
+npm ERR!   node_modules/ts-jest
+npm ERR!     ts-jest@"^29.4.0" from jest-preset-angular@15.0.0
+npm ERR!     node_modules/jest-preset-angular
+npm ERR!       dev jest-preset-angular@"~15.0.0" from the root project
+npm ERR!     dev ts-jest@"^29.4.0" from the root project
+npm ERR!   1 more (the root project)
+npm ERR! 
+npm ERR! Could not resolve dependency:
+npm ERR! peerOptional jest@"^29.5.0" from @angular-devkit/build-angular@20.1.6
+npm ERR! node_modules/@angular-devkit/build-angular
+npm ERR!   peerOptional @angular-devkit/build-angular@">= 18.0.0 < 21.0.0" from @nx/angular@21.4.0
+npm ERR!   node_modules/@nx/angular
+npm ERR!     dev @nx/angular@"21.4.0" from the root project
+npm ERR!   dev @angular-devkit/build-angular@"^20.1.6" from the root project
+npm ERR! 
+npm ERR! Conflicting peer dependency: jest@29.7.0
+npm ERR! node_modules/jest
+npm ERR!   peerOptional jest@"^29.5.0" from @angular-devkit/build-angular@20.1.6
+npm ERR!   node_modules/@angular-devkit/build-angular
+npm ERR!     peerOptional @angular-devkit/build-angular@">= 18.0.0 < 21.0.0" from @nx/angular@21.4.0
+npm ERR!     node_modules/@nx/angular
+npm ERR!       dev @nx/angular@"21.4.0" from the root project
+npm ERR!     dev @angular-devkit/build-angular@"^20.1.6" from the root project
+npm ERR! 
+npm ERR! Fix the upstream dependency conflict, or retry
+npm ERR! this command with --force or --legacy-peer-deps
+npm ERR! to accept an incorrect (and potentially broken) dependency resolution.
+npm ERR! 
+npm ERR! 
+npm ERR! For a full report see:
+npm ERR! /Users/mac/.npm/_logs/2025-08-17T04_43_27_427Z-eresolve-report.txt
+
+npm ERR! A complete log of this run can be found in: /Users/mac/.npm/_logs/2025-08-17T04_43_27_427Z-debug-0.log

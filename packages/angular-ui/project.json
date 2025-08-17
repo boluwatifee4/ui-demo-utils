@@ -1,7 +1,7 @@
 {
   "name": "angular-ui",
-  "$schema": "../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "packages/src",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/angular-ui/src",
   "prefix": "lib",
   "projectType": "library",
   "tags": [],
@@ -10,63 +10,50 @@
       "executor": "@nx/angular:ng-packagr-lite",
       "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
       "options": {
-        "project": "packages/ng-package.json"
+        "project": "packages/angular-ui/ng-package.json"
       },
       "configurations": {
         "production": {
-          "tsConfig": "packages/tsconfig.lib.prod.json"
+          "tsConfig": "packages/angular-ui/tsconfig.lib.prod.json"
         },
-        "development": {
-          "tsConfig": "packages/tsconfig.lib.json"
-        }
+        "development": { "tsConfig": "packages/angular-ui/tsconfig.lib.json" }
       },
       "defaultConfiguration": "production"
     },
+
     "test": {
       "executor": "@nx/jest:jest",
       "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
-      "options": {
-        "jestConfig": "packages/jest.config.ts"
-      }
+      "options": { "jestConfig": "packages/angular-ui/jest.config.ts" }
     },
-    "lint": {
-      "executor": "@nx/eslint:lint"
-    },
+
+    "lint": { "executor": "@nx/eslint:lint" },
+
     "storybook": {
       "executor": "@storybook/angular:start-storybook",
       "options": {
-        "port": 4400,
         "configDir": "packages/angular-ui/.storybook",
-        "browserTarget": "angular-ui:build-storybook",
+        "port": 4600,
+        "tsConfig": "packages/angular-ui/.storybook/tsconfig.json",
         "compodoc": false
-      },
-      "configurations": {
-        "ci": {
-          "quiet": true
-        }
       }
     },
     "build-storybook": {
       "executor": "@storybook/angular:build-storybook",
-      "outputs": ["{options.outputDir}"],
       "options": {
-        "outputDir": "dist/storybook/angular-ui",
         "configDir": "packages/angular-ui/.storybook",
-        "browserTarget": "angular-ui:build-storybook",
+        "outputDir": "dist/storybook/angular-ui",
+        "tsConfig": "packages/angular-ui/.storybook/tsconfig.json",
         "compodoc": false
-      },
-      "configurations": {
-        "ci": {
-          "quiet": true
-        }
       }
     },
     "test-storybook": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "test-storybook -c packages/angular-ui/.storybook --url=http://localhost:4400"
+        "command": "test-storybook -c packages/angular-ui/.storybook --url=http://localhost:4600"
       }
     },
+
     "static-storybook": {
       "executor": "@nx/web:file-server",
       "dependsOn": ["build-storybook"],
@@ -76,9 +63,7 @@
         "spa": true
       },
       "configurations": {
-        "ci": {
-          "buildTarget": "angular-ui:build-storybook:ci"
-        }
+        "ci": { "buildTarget": "angular-ui:build-storybook:ci" }
       }
     }
   }
