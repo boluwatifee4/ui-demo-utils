@@ -5,5 +5,29 @@
   "projectType": "library",
   "tags": [],
   "// targets": "to see all targets run: nx show project react-ui --web",
-  "targets": {}
+  "targets": {
+    "storybook": {
+      "executor": "@nx/storybook:storybook",
+      "options": {
+        "uiFramework": "@storybook/react",
+        "configDir": "packages/react-ui/.storybook",
+        "port": 4400,
+        "browserTarget": "react-ui:build"
+      },
+      "configurations": {
+        "ci": {
+          "quiet": true
+        }
+      }
+    },
+    "build-storybook": {
+      "executor": "@nx/storybook:build",
+      "outputs": ["{options.outputDir}", "{workspaceRoot}/dist/{projectRoot}", "{workspaceRoot}/dist/storybook/{projectRoot}"],
+      "options": {
+        "uiFramework": "@storybook/react",
+        "configDir": "packages/react-ui/.storybook",
+        "outputDir": "dist/storybook/react-ui"
+      }
+    }
+  }
 }
