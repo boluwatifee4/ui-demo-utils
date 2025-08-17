@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/react';
 import { ReactUi } from './react-ui';
-import { expect } from 'storybook/test';
+import { expect, within } from '@storybook/test';
 
 const meta = {
   component: ReactUi,
@@ -16,7 +16,8 @@ export const Primary = {
 
 export const Heading = {
   args: {},
-  play: async ({ canvas }) => {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
     await expect(canvas.getByText(/ReactUi/gi)).toBeTruthy();
   },
 } satisfies Story;
