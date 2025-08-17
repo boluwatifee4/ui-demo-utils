@@ -2,8 +2,8 @@ import { Component } from '@angular/core';
 
 @Component({
   selector: 'lib-angular-ui',
-  imports: [],
+  // imports: [],
   templateUrl: './angular-ui.html',
   styleUrl: './angular-ui.css',
 })
-export class AngularUi {}
+export class AngularUi { }

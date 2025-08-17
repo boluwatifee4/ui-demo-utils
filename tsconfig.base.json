@@ -15,7 +15,8 @@
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
-      "@ui-lab/angular-ui": ["packages/src/index.ts"]
+      "@ui-lab/angular-ui": ["packages/src/index.ts"],
+      "@ui-lab/react-ui": ["packages/react-ui/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"]

@@ -8,10 +8,12 @@
     "types": []
   },
   "exclude": [
-    "src/**/*.spec.ts",
-    "src/test-setup.ts",
+    "angular-ui/src/**/*.spec.ts",
+    "angular-ui/src/test-setup.ts",
     "jest.config.ts",
-    "src/**/*.test.ts"
+    "angular-ui/src/**/*.test.ts",
+    "**/*.stories.ts",
+    "**/*.stories.js"
   ],
-  "include": ["src/**/*.ts"]
+  "include": ["angular-ui/src/**/*.ts"]
 }
